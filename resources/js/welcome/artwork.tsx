@@ -291,8 +291,8 @@ function Tile({ offset, grain, shades }: { offset: number; grain: string; shades
                 strokeDasharray="2 2"
             />
 
-            {TILE.bars.map((bar, index) => (
-                <Slab key={index} bar={bar} grain={grain} shades={shades} />
+            {TILE.bars.map((bar) => (
+                <Slab key={`${bar.lane}-${bar.from}-${bar.to}-${bar.tone}`} bar={bar} grain={grain} shades={shades} />
             ))}
         </g>
     );
