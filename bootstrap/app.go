@@ -6,8 +6,7 @@ import (
 	"go.laravel.com/config"
 	"go.laravel.com/db"
 	"go.laravel.com/db/postgres"
-	"go.laravel.com/inertia"
-	"go.laravel.com/web"
+	"go.laravel.com/middleware"
 
 	"app/commands"
 	"app/database/migrations"
@@ -16,7 +15,6 @@ import (
 	"app/jobs"
 	"app/listeners"
 	"app/models"
-	"app/resources"
 	"app/routes"
 	"app/services"
 )
@@ -25,19 +23,16 @@ func Options() laravel.Options {
 	return laravel.Options{
 		Routes: laravel.Routes{
 			Web:      routes.Web,
-			API:      routes.API,
 			Channels: routes.Channels,
 			Health:   "/up",
 		},
 		Middleware: func(m *laravel.Middleware, cfg *config.Config) {
-			m.Web.Append(auth.Session[models.User]{})
+			// The SPA is served from the same origin as the API, and its routes carry
+			// session cookies, so no other origin needs CORS access.
+			m.Remove(middleware.HandleCORS{})
 
-			m.Web.Append(inertia.Middleware{
-				Share:     share,
-				ErrorPage: "Error",
-			})
+			m.Web.Append(auth.Session[models.User]{})
 		},
-		Views: resources.Views,
 
 		Drivers:    []db.Driver{postgres.Driver},
 		Migrations: migrations.All,
@@ -51,11 +46,4 @@ func Options() laravel.Options {
 
 		Services: laravel.BuildServices(services.New),
 	}
-}
-
-func share(r *web.Request) (inertia.Props, error) {
-	return inertia.Props{
-		"name":   config.From(r).App.Name,
-		"status": r.Session().Get("status"),
-	}, nil
 }
