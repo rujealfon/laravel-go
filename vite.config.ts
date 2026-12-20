@@ -7,6 +7,7 @@ import { defineConfig, lazyPlugins } from 'vite-plus';
 export default defineConfig(({ isSsrBuild }) => ({
     lint: {
         ignorePatterns: ['public/**', 'bootstrap/ssr/**', 'storage/**'],
+        jsPlugins: ['@shadcn/lint'],
         options: { denyWarnings: true, typeAware: true, typeCheck: true },
     },
     fmt: {
