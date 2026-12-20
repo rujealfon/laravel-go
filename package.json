@@ -9,7 +9,7 @@
         "build": "vp build",
         "build:ssr": "vp build && vp build --ssr",
         "ssr": "node bootstrap/ssr/app.js",
-        "types:check": "tsc --noEmit",
+        "types:check": "tsrs --noEmit",
         "check": "vp check",
         "check:fix": "vp check --fix",
         "doctor": "npx react-doctor@latest"
@@ -24,13 +24,13 @@
         "react": "^19.3.0",
         "react-dom": "^19.3.0",
         "tailwindcss": "^4.3.3",
-        "typescript": "^5.9.3",
         "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4001"
     },
     "devDependencies": {
         "@types/node": "^24.19.5",
         "concurrently": "^10.0.6",
         "laravel-vite-plugin": "^3.2.0",
+        "tsrs": "^7.1.0",
         "vite-plus": "1.11.1"
     },
     "overrides": {
