@@ -25,6 +25,9 @@ export default defineConfig(({ isSsrBuild }) => ({
         react(),
         tailwindcss(),
     ]),
+    resolve: {
+        tsconfigPaths: true,
+    },
     ssr: isSsrBuild ? { noExternal: true } : undefined,
     server: {
         host: 'localhost',
